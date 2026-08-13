@@ -484,7 +484,7 @@ const caches = {
 };
 let request = new Request();
 // ---cut---
-const myCache = caches.open('foo');
+const myCache = await caches.open('foo');
 await myCache.match(request);
 ```
 
