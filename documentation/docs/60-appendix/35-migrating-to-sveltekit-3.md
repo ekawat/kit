@@ -477,11 +477,6 @@ export async function GET({ request }) {
 - `caches` is now a global variable:
 ```js
 /// file: src/routes/cache/+server.js
-const caches = {
-	async open(name) {
-		return { match(request) {} }
-	}
-};
 let request = new Request('');
 // ---cut---
 const myCache = await caches.open('foo');
