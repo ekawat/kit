@@ -3,7 +3,7 @@
 /** @import { ActionResult } from '$app/forms' */
 /** @import { RemoteFormInternals, RemoteFunctionData, RemoteFunctionResponse, RemoteInternals, RemoteQueryLiveInternals, RequestState, SSROptions } from 'types' */
 
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { Redirect, SvelteKitError } from '@sveltejs/kit/internal';
 import { with_request_store, merge_tracing, record_span } from '@sveltejs/kit/internal/server';
 import { app_dir, base } from '#app/paths';
@@ -67,7 +67,7 @@ async function resolve_remote_function(manifest, id) {
  * @param {HeadersInit | undefined} headers
  */
 function result_response(data, headers) {
-	return json(
+	return Response.json(
 		/** @type {RemoteFunctionResponse} */ ({
 			type: 'result',
 			data: stringify(data)
@@ -333,7 +333,7 @@ async function handle_remote_call_internal(event, state, options, manifest, id) 
 
 		const transformed = await handle_error_and_jsonify(event, state, options, error);
 
-		return json(
+		return Response.json(
 			/** @type {RemoteFunctionResponse} */ ({
 				type: 'error',
 				error: transformed
